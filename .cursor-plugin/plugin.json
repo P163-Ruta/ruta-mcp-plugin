@@ -4,11 +4,11 @@
   "version": "1.0.0",
   "author": {
     "name": "Ruta",
-    "email": "support@getruta.com"
+    "email": "admin@getruta.com"
   },
   "homepage": "https://getruta.com",
   "repository": "https://github.com/P163-Ruta/ruta-mcp-plugin",
   "license": "MIT",
   "keywords": ["landscaping", "field-service", "scheduling", "dispatch"],
-  "logo": "assets/logo.png"
+  "logo": "assets/ruta-mark.svg"
 }

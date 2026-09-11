@@ -34,4 +34,4 @@ Look up customers and services, check the schedule, dispatch work, send messages
 - Website: [getruta.com](https://getruta.com)
 - Privacy: [getruta.com/privacy](https://getruta.com/privacy)
 - Terms: [getruta.com/terms](https://getruta.com/terms)
-- Support: support@getruta.com
+- Support: admin@getruta.com
