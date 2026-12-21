@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "ruta": {
+      "url": "https://mcp.getruta.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.getruta.com/authorize",
+            "tokenUrl": "https://mcp.getruta.com/token",
+            "registrationUrl": "https://mcp.getruta.com/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}

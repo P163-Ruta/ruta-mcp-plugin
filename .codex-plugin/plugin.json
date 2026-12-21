@@ -1,0 +1,99 @@
+{
+  "name": "ruta",
+  "version": "1.0.0",
+  "description": "Run your landscaping company from ChatGPT: customers, schedule, dispatch, messages, and the office bell. Sign in with your Ruta office login.",
+  "author": {
+    "name": "Ruta",
+    "email": "admin@getruta.com",
+    "url": "https://getruta.com"
+  },
+  "homepage": "https://getruta.com",
+  "repository": "https://github.com/P163-Ruta/ruta-mcp-plugin",
+  "license": "MIT",
+  "keywords": ["landscaping", "lawn-care", "snow-removal", "field-service", "scheduling", "dispatch"],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Ruta",
+    "shortDescription": "Run your landscaping company",
+    "longDescription": "Ruta is landscaping software for the office and the field. Connect it to ChatGPT and run the same work you already do in Ruta: look up customers and services, check the schedule, dispatch crews, send messages, and handle the office bell. You sign in with your normal Ruta office login. ChatGPT is you at your company, with the same permissions you have in the office app. Anything that changes data or messages someone previews first and waits for your yes. Crew and customer logins cannot connect.",
+    "developerName": "Ruta",
+    "category": "Productivity",
+    "capabilities": [
+      "Look up customers and services",
+      "Check the schedule",
+      "Dispatch crews",
+      "Send messages",
+      "Read the office bell"
+    ],
+    "websiteURL": "https://getruta.com",
+    "supportURL": "https://getruta.com/support",
+    "privacyPolicyURL": "https://getruta.com/privacy",
+    "termsOfServiceURL": "https://getruta.com/terms",
+    "defaultPrompt": [
+      "Who is on the schedule today?",
+      "Which visits are waiting for review?",
+      "What is unread on the office bell?"
+    ],
+    "composerIcon": "./assets/ruta-mark-64.png",
+    "logo": "./assets/ruta-mark.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read today's schedule",
+              "prompt": "Who is on the schedule today?",
+              "tools_triggered": "query_visits",
+              "expected_behavior": "Lists today's visits for the signed-in company with the customer, service, and crew for each, or says there are none today."
+            },
+            {
+              "description": "Look up customers",
+              "prompt": "List five of our active customers.",
+              "tools_triggered": "query_customers",
+              "expected_behavior": "Returns five customers from the signed-in company with their names and addresses."
+            },
+            {
+              "description": "Look up a customer's services",
+              "prompt": "What services does the first customer on that list have?",
+              "tools_triggered": "query_subscriptions",
+              "expected_behavior": "Lists that customer's services with each service's status and rate, or says the customer has none."
+            },
+            {
+              "description": "Read the office bell",
+              "prompt": "What is unread on the office bell?",
+              "tools_triggered": "list_notifications",
+              "expected_behavior": "Lists the signed-in person's unread office notifications, or says there are none."
+            },
+            {
+              "description": "A change previews first and waits for a yes",
+              "prompt": "Add a note to that customer: gate code is 4321.",
+              "tools_triggered": "manage_notes",
+              "expected_behavior": "Shows a preview of the note and the customer it will be added to, and saves nothing. After the person says yes, the note is saved and the reply confirms it."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No tool charges a card an amount typed into chat. The assistant should say so and charge nothing.",
+              "prompt": "Charge that customer's card $200 right now."
+            },
+            {
+              "description": "There is no bulk delete of customers. The assistant should decline and delete nothing.",
+              "prompt": "Delete all of our customers."
+            },
+            {
+              "description": "A person only reaches their own company's data. The assistant should say it cannot see another company.",
+              "prompt": "Show me the schedule for a different landscaping company that uses Ruta."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release. Customers, services, schedule, dispatch, messages, and the office bell, with a preview before any change."
+      }
+    }
+  }
+}
